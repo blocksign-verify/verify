@@ -1,0 +1,72 @@
+{
+  "name": "blocksign-verify",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Reference verifier for the BlockSign v0 document-signing protocol. Independently audits a signed PDF against its on-chain Solana memo stamp. Used by https://blocksign.ink.",
+  "license": "MIT",
+  "author": {
+    "name": "Blocksign",
+    "email": "dev@blocksign.ink"
+  },
+  "homepage": "https://github.com/blocksign-verify/verify#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/blocksign-verify/verify.git"
+  },
+  "bugs": {
+    "url": "https://github.com/blocksign-verify/verify/issues"
+  },
+  "keywords": [
+    "blocksign",
+    "solana",
+    "pdf",
+    "verification",
+    "document-signing",
+    "memo-program",
+    "tamper-evident",
+    "cryptography"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "blocksign-verify": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "docs/PROTOCOL.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "tsc -p tsconfig.build.json --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "biome check src test",
+    "check:fix": "biome check --write src test",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@solana/web3.js": "^1.95.3",
+    "msgpackr": "^1.11.2",
+    "pdf-lib": "^1.17.1",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.4.0",
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  },
+  "packageManager": "pnpm@10.0.0"
+}
